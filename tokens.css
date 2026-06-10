@@ -1,0 +1,86 @@
+/* =============================================================
+ *  DESIGN TOKENS
+ *  -------------------------------------------------------------
+ *  Edit any value below to retheme the entire application.
+ *  Tailwind classes (bg-paper, text-ink-900, bg-accent-600, ...)
+ *  all resolve to these variables.
+ *
+ *  - The 4 PRIMARY colors at the top drive the brand.
+ *  - The DERIVED sections below are generated to match. Override
+ *    individually if you want fine control.
+ *  - Use any valid CSS color value (hex, rgb, hsl, named).
+ * ============================================================= */
+
+:root {
+  /* ===== PRIMARY PALETTE — edit these first =================== */
+  --c-bg: #ffffff; /* Page background           */
+  --c-card: #dcdfe6; /* Card surface              */
+  --c-text: #010b1f; /* Primary text + accent     */
+  --c-sidebar: #031742; /* Sidebar background        */
+
+  /* ===== Sidebar tones (built around --c-sidebar) ============ */
+  --c-sidebar-1: #1f3f8c; /* deepest (search bg)      */
+  --c-sidebar-2: var(--c-sidebar); /* base                     */
+  --c-sidebar-3: #42547a; /* hover row                */
+  --c-sidebar-4: #42547a; /* active row               */
+  --c-sidebar-line: #2a3f7a; /* dividers                 */
+  --c-sidebar-text: var(--c-bg); /* primary text on dark     */
+  --c-sidebar-muted: #95acd6; /* secondary text on dark   */
+  --c-sidebar-chip: #1f3f8c; /* avatar / chip bg on dark */
+
+  /* ===== Ink scale (text + borders on light surfaces) ======== */
+  --c-ink-50: #f4f7fb;
+  --c-ink-100: #e4ecf5;
+  --c-ink-200: #c9d6e8;
+  --c-ink-300: #a3b6d2;
+  --c-ink-400: #7c93b8;
+  --c-ink-500: #5a73a0;
+  --c-ink-600: #031742;
+  --c-ink-700: #2a4570;
+  --c-ink-800: var(--c-text); /* = primary text */
+  --c-ink-900: var(--c-accent-600); /* same dark navy */
+  --c-ink-950: #0a1d4d;
+
+  /* ===== Accent (CTAs, links, focus rings) =================== */
+  --c-accent-50: #e6efff;
+  --c-accent-100: #c4d6f5;
+  --c-accent-200: #95b3e8;
+  --c-accent-300: #6890d8;
+  --c-accent-400: #4070c4;
+  --c-accent-500: var(--c-text);
+  --c-accent-600: #031742;
+  --c-accent-700: #103465;
+  --c-accent-800: #0a2750;
+  --c-accent-900: #061b3a;
+
+  /* ===== Status dots (kept distinguishable but harmonised) ==== */
+  --c-dot-ongoing: #4070c4;
+  --c-dot-pending: #d4a056;
+  --c-dot-adjourned: #9180c4;
+  --c-dot-reserved: #4070c4;
+  --c-dot-disposed: #7c93b8;
+  --c-dot-won: #4ea08a;
+  --c-dot-lost: #c97e7e;
+
+  /* ===== Surfaces ============================================ */
+  --c-input-bg: #ffffff; /* Inputs sit slightly above cards */
+  --c-scrim: rgba(244, 246, 250, 0.6); /* mobile-menu / modal backdrop    */
+  --c-glow: rgba(64, 112, 196, 0.3); /* accent glow on dark surfaces  */
+
+  /* ===== Toast / feedback colors ============================= */
+  --c-toast-success: #16a34a; /* Green — confirmation toast (case added)   */
+  --c-toast-success-fg: #ffffff; /* Text on green toast                       */
+  --c-toast-danger: #dc2626; /* Red   — destructive toast (case removed)  */
+  --c-toast-danger-fg: #ffffff; /* Text on red toast                         */
+  --c-toast-danger-bg: #fee2e2; /* Soft red background (modal icon)          */
+  --c-toast-danger-tx: #b91c1c; /* Soft red foreground (modal icon)          */
+
+  /* ===== Modal / popup ====================================== */
+  --c-modal-bg: #42547a; /* Confirm-modal background (dark slate)     */
+  --c-modal-text: #ffffff; /* Modal title text                          */
+  --c-modal-text-muted: #c9d6e8; /* Modal body / secondary text               */
+  --c-modal-border: #5a6c92; /* Modal divider / cancel-button border      */
+
+  /* ===== Brand wordmark ===================================== */
+  --c-brand-text: #e6efff; /* "tarikhDekho" logo colour (on dark surfaces) */
+}

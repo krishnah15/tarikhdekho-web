@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/app c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/components/ui c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/components/layout c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/components/cases c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/components/hearings c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/components/shared c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/hooks c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/lib c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/providers c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/types c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/store c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/app/'\\(auth\\)'/login c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/app/'\\(app\\)'/dashboard c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/app/'\\(app\\)'/watchlist c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/app/'\\(app\\)'/cases/[cnr] c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/app/'\\(app\\)'/hearings c:/Users/Krishna/Documents/GitHub/tarikhdekho-web/app/'\\(app\\)'/profile 2>&1)",
+      "Bash(npm install *)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\Krishna\\Documents\\GitHub\\tarikhdekho-web\\app\\(app)\\cases"
+    ]
+  }
+}
