@@ -8,8 +8,8 @@ const STATUS_META: Record<string, { label: string; dot: string }> = {
   lost:      { label: 'Lost',      dot: 'bg-dot-lost'      },
 };
 
-export function StatusChip({ status }: { status: string }) {
-  const key   = status.toLowerCase().trim();
+export function StatusChip({ status }: { status?: string }) {
+  const key   = (status ?? '').toLowerCase().trim();
   const entry = Object.entries(STATUS_META).find(([k]) => key.includes(k));
   const meta  = entry?.[1] ?? STATUS_META.pending;
   return (

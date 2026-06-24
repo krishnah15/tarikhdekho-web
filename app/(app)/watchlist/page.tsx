@@ -79,14 +79,15 @@ export default function WatchlistPage() {
 
   // Count per status
   const counts = items.reduce<Record<string, number>>((acc, item) => {
-    const key = item.caseStatus.toLowerCase().trim();
+    const key = item.caseStatus?.toLowerCase().trim();
+    if (!key) return acc;
     const match = STATUS_FILTERS.find(s => key.includes(s));
     if (match) acc[match] = (acc[match] ?? 0) + 1;
     return acc;
   }, {});
 
   const filtered = items.filter(i => {
-    if (activeStatus && !i.caseStatus.toLowerCase().includes(activeStatus)) return false;
+    if (activeStatus && !i.caseStatus?.toLowerCase().includes(activeStatus)) return false;
     if (!search.trim()) return true;
     const q = search.toLowerCase();
     return (

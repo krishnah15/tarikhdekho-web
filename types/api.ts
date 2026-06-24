@@ -38,7 +38,7 @@ export interface WatchlistItem {
   notify:          boolean;
   addedAt:         FsTs;
   nextHearingDate: FsTs | null;
-  caseStatus:      string;
+  caseStatus?:     string;
   courtName:       string | null;
   petitioner:      string | null;
   respondent:      string | null;
