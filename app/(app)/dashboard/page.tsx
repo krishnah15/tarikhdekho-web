@@ -22,8 +22,8 @@ export default function DashboardPage() {
 
   const todayCount    = items.filter(i => daysFromNow(i.nextHearingDate) === 0).length;
   const upcomingCount = hearings.length;
-  const ongoingCount  = items.filter(i => i.caseStatus.toLowerCase().includes('ongoing')).length;
-  const recent        = [...items].sort((a, b) => b.addedAt._seconds - a.addedAt._seconds).slice(0, 4);
+  const ongoingCount  = items.filter(i => i.caseStatus?.toLowerCase().includes('ongoing')).length;
+  const recent        = [...items].sort((a, b) => (b.addedAt?._seconds ?? 0) - (a.addedAt?._seconds ?? 0)).slice(0, 4);
 
   return (
     <div className="space-y-10 animate-fade-up">

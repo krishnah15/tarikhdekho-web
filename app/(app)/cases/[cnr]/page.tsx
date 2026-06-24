@@ -1,12 +1,13 @@
 'use client';
 import { use } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
-import { toast }         from 'sonner';
-import { RefreshCw }     from 'lucide-react';
-import dayjs             from 'dayjs';
-import { api }           from '@/lib/api';
+import { toast }              from 'sonner';
+import { RefreshCw }          from 'lucide-react';
+import dayjs                  from 'dayjs';
+import { api }                from '@/lib/api';
 import { tsToDate, tsToString, HearingDoc } from '@/types/api';
-import { StatusChip }    from '@/components/shared/StatusChip';
+import { StatusChip }         from '@/components/shared/StatusChip';
+import { DocumentSection }    from '@/components/shared/DocumentSection';
 
 function HearingRow({ hearing }: { hearing: HearingDoc }) {
   return (
@@ -38,6 +39,7 @@ function HearingRow({ hearing }: { hearing: HearingDoc }) {
 
 export default function CaseDetailPage({ params }: { params: Promise<{ cnr: string }> }) {
   const { cnr } = use(params);
+
   const { data, isLoading, refetch } = useQuery({
     queryKey: ['case', cnr],
     queryFn:  () => api.getCase(cnr),
@@ -50,21 +52,16 @@ export default function CaseDetailPage({ params }: { params: Promise<{ cnr: stri
   });
 
   if (isLoading) {
-    return (
-      <div className="card px-5 py-12 text-center text-ink-500 text-[14px]">Loading case…</div>
-    );
+    return <div className="card px-5 py-12 text-center text-ink-500 text-[14px]">Loading case…</div>;
   }
 
   if (!data) {
-    return (
-      <div className="card px-5 py-12 text-center text-ink-500 text-[14px]">Case not found.</div>
-    );
+    return <div className="card px-5 py-12 text-center text-ink-500 text-[14px]">Case not found.</div>;
   }
 
   const { case: c } = data;
-  const hearings     = c.hearings ?? [];
+  const hearings    = c.hearings ?? [];
 
-  // Group hearings by year
   const byYear = hearings.reduce<Record<string, HearingDoc[]>>((acc, h) => {
     const d = tsToDate(h.hearingDate);
     const y = d ? String(d.getFullYear()) : 'Unknown';
@@ -76,6 +73,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ cnr: stri
 
   return (
     <div className="space-y-6 animate-fade-up">
+
       {/* Header card */}
       <div className="card px-6 py-5">
         <div className="flex items-start justify-between gap-4 flex-wrap">
@@ -85,7 +83,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ cnr: stri
             </h1>
             <p className="text-[13px] text-ink-500 mt-1 truncate">{c.courtName}</p>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
             <StatusChip status={c.status} />
             <button
               onClick={() => sync.mutate()}
@@ -98,7 +96,6 @@ export default function CaseDetailPage({ params }: { params: Promise<{ cnr: stri
           </div>
         </div>
 
-        {/* Meta row */}
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
           <div>
             <p className="meta-label">CNR</p>
@@ -123,6 +120,9 @@ export default function CaseDetailPage({ params }: { params: Promise<{ cnr: stri
         </div>
       </div>
 
+      {/* Documents — persisted via Firebase Storage + Firestore */}
+      <DocumentSection cnrNumber={cnr} />
+
       {/* Hearing timeline */}
       <div>
         <h2 className="section-title mb-4">Hearing history</h2>
@@ -137,7 +137,7 @@ export default function CaseDetailPage({ params }: { params: Promise<{ cnr: stri
                 <p className="meta-label mb-2">{year}</p>
                 <div className="space-y-2">
                   {byYear[year]
-                    .sort((a, b) => (b.hearingDate._seconds) - (a.hearingDate._seconds))
+                    .sort((a, b) => b.hearingDate._seconds - a.hearingDate._seconds)
                     .map((h, i) => <HearingRow key={i} hearing={h} />)}
                 </div>
               </div>

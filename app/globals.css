@@ -195,10 +195,34 @@
   }
   .btn:active { transform: scale(0.98); }
 
-  .btn-primary { @apply btn bg-ink-900  text-white hover:bg-ink-800; }
-  .btn-accent  { @apply btn bg-accent-600 text-white hover:bg-accent-700; }
-  .btn-ghost   { @apply btn bg-transparent text-ink-700 hover:bg-ink-100; }
-  .btn-outline { @apply btn bg-card border border-ink-200 text-ink-800 hover:border-ink-400 hover:text-ink-900; }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl
+           font-medium transition-all duration-150
+           disabled:opacity-50 disabled:pointer-events-none
+           bg-ink-900 text-white hover:bg-ink-800;
+    font-size: 14px; letter-spacing: -0.005em;
+  }
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl
+           font-medium transition-all duration-150
+           disabled:opacity-50 disabled:pointer-events-none
+           bg-accent-600 text-white hover:bg-accent-700;
+    font-size: 14px; letter-spacing: -0.005em;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl
+           font-medium transition-all duration-150
+           disabled:opacity-50 disabled:pointer-events-none
+           bg-transparent text-ink-700 hover:bg-ink-100;
+    font-size: 14px; letter-spacing: -0.005em;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl
+           font-medium transition-all duration-150
+           disabled:opacity-50 disabled:pointer-events-none
+           bg-card border border-ink-200 text-ink-800 hover:border-ink-400 hover:text-ink-900;
+    font-size: 14px; letter-spacing: -0.005em;
+  }
 
   /* ── Input ── */
   .input {

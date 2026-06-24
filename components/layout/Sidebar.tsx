@@ -1,11 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Star, Calendar, User } from 'lucide-react';
+import { LayoutDashboard, Star, PlusCircle, Calendar, User } from 'lucide-react';
 
 const NAV = [
   { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { label: 'Watchlist', href: '/watchlist',  icon: Star },
+  { label: 'Add case',  href: '/cases/add',  icon: PlusCircle },
   { label: 'Hearings',  href: '/hearings',   icon: Calendar },
   { label: 'Profile',   href: '/profile',    icon: User },
 ];

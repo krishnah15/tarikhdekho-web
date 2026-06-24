@@ -34,7 +34,7 @@ export const api = {
   getWatchlist:       () =>
     apiFetch<{ items: WatchlistItem[] }>('/watchlist'),
   addToWatchlist:     (cnrNumber: string, label?: string) =>
-    apiFetch<{ item: WatchlistItem }>('/watchlist', { method: 'POST', body: JSON.stringify({ cnrNumber, label }) }),
+    apiFetch<{ item: WatchlistItem }>('/watchlist', { method: 'POST', body: JSON.stringify({ cnr: cnrNumber, label }) }),
   removeFromWatchlist:(cnr: string) =>
     apiFetch<void>(`/watchlist/${cnr}`, { method: 'DELETE' }),
   lookupCase:         (cnr: string) =>
@@ -42,7 +42,7 @@ export const api = {
   getCase:            (cnr: string) =>
     apiFetch<{ case: CaseDoc & { hearings: HearingDoc[] } }>(`/cases/${cnr}`),
   forceSync:          (cnr: string) =>
-    apiFetch<{ case: CaseDoc }>(`/cases/${cnr}/sync`, { method: 'POST' }),
+    apiFetch<{ case: CaseDoc }>(`/cases/${cnr}/sync`, { method: 'POST', body: JSON.stringify({}) }),
   getUpcoming:        (days = 7) =>
     apiFetch<{ hearings: UpcomingHearing[] }>(`/hearings/upcoming?days=${days}`),
 };

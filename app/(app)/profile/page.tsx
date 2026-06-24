@@ -15,6 +15,7 @@ export default function ProfilePage() {
 
   async function handleSignOut() {
     try {
+      document.cookie = 'firebase_token=; path=/; max-age=0; SameSite=Lax';
       await signOut(auth);
       router.replace('/login');
     } catch (e: unknown) {
