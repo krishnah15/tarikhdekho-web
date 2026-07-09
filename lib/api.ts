@@ -1,7 +1,49 @@
 import { auth } from './firebase';
-import type { UserDoc, WatchlistItem, CaseDoc, HearingDoc, UpcomingHearing } from '@/types/api';
+import type { UserDoc, WatchlistItem, CaseDoc, HearingDoc, UpcomingHearing, FsTs } from '@/types/api';
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000';
+// The API returns watchlist items with case fields nested under `case`
+// (e.g. item.case.status), not flattened. This is the raw wire shape; we
+// normalize it into the flat `WatchlistItem` the rest of the app expects.
+interface RawCase {
+  status?:          string;
+  courtName?:       string | null;
+  petitioner?:      string | null;
+  respondent?:      string | null;
+  caseType?:        string | null;
+  nextHearingDate?: FsTs | null;
+}
+interface RawWatchlistItem {
+  cnrNumber:        string;
+  label?:           string | null;
+  notify?:          boolean;
+  addedAt:          FsTs;
+  nextHearingDate?: FsTs | null;
+  case?:            RawCase | null;
+  // tolerate a flat shape too, in case an endpoint returns it pre-flattened
+  caseStatus?:      string;
+  courtName?:       string | null;
+  petitioner?:      string | null;
+  respondent?:      string | null;
+  caseType?:        string | null;
+}
+
+function normalizeWatchlistItem(raw: RawWatchlistItem): WatchlistItem {
+  const c = raw.case ?? undefined;
+  return {
+    cnrNumber:       raw.cnrNumber,
+    label:           raw.label ?? null,
+    notify:          raw.notify ?? false,
+    addedAt:         raw.addedAt,
+    nextHearingDate: raw.nextHearingDate ?? c?.nextHearingDate ?? null,
+    caseStatus:      c?.status ?? raw.caseStatus,
+    courtName:       c?.courtName ?? raw.courtName ?? null,
+    petitioner:      c?.petitioner ?? raw.petitioner ?? null,
+    respondent:      c?.respondent ?? raw.respondent ?? null,
+    caseType:        c?.caseType ?? raw.caseType ?? null,
+  };
+}
+
+const BASE = process.env.NEXT_PUBLIC_API_URL ?? 'https://tarikhdekho-core.onrender.com';
 
 async function getToken() {
   const user = auth.currentUser;
@@ -31,10 +73,14 @@ export const api = {
     apiFetch<{ user: UserDoc }>('/auth/sync', { method: 'POST', body: JSON.stringify({ name }) }),
   getMe:              () =>
     apiFetch<{ user: UserDoc }>('/auth/me'),
-  getWatchlist:       () =>
-    apiFetch<{ items: WatchlistItem[] }>('/watchlist'),
-  addToWatchlist:     (cnrNumber: string, label?: string) =>
-    apiFetch<{ item: WatchlistItem }>('/watchlist', { method: 'POST', body: JSON.stringify({ cnr: cnrNumber, label }) }),
+  getWatchlist:       async () => {
+    const data = await apiFetch<{ items: RawWatchlistItem[] }>('/watchlist');
+    return { items: data.items.map(normalizeWatchlistItem) };
+  },
+  addToWatchlist:     async (cnrNumber: string, label?: string) => {
+    const data = await apiFetch<{ item: RawWatchlistItem }>('/watchlist', { method: 'POST', body: JSON.stringify({ cnr: cnrNumber, label }) });
+    return { item: normalizeWatchlistItem(data.item) };
+  },
   removeFromWatchlist:(cnr: string) =>
     apiFetch<void>(`/watchlist/${cnr}`, { method: 'DELETE' }),
   lookupCase:         (cnr: string) =>
@@ -43,6 +89,8 @@ export const api = {
     apiFetch<{ case: CaseDoc & { hearings: HearingDoc[] } }>(`/cases/${cnr}`),
   forceSync:          (cnr: string) =>
     apiFetch<{ case: CaseDoc }>(`/cases/${cnr}/sync`, { method: 'POST', body: JSON.stringify({}) }),
-  getUpcoming:        (days = 7) =>
-    apiFetch<{ hearings: UpcomingHearing[] }>(`/hearings/upcoming?days=${days}`),
+  getUpcoming:        async (days = 7) => {
+    const data = await apiFetch<{ hearings: (RawWatchlistItem & { daysUntil: number })[] }>(`/hearings/upcoming?days=${days}`);
+    return { hearings: data.hearings.map((h): UpcomingHearing => ({ ...normalizeWatchlistItem(h), daysUntil: h.daysUntil })) };
+  },
 };
